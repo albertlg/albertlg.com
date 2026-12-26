@@ -24,9 +24,11 @@
       href="{{ .Permalink }}"
     />
 
-    {{/* x-default: point to default language version */}}
-    {{- $default_lang := site.Language.Lang -}}
-    {{- if eq .Language.Lang $default_lang -}}
+    {{/* x-default: point to default language version (hugo.Sites.Default, not the site being
+         rendered). No x-default without a default-language version. Keep in step with
+         layouts/_partials/site_head.html. */}}
+    {{- $default_lang := hugo.Sites.Default.Language.Name -}}
+    {{- if eq .Language.Name $default_lang -}}
     <xhtml:link
       rel="alternate"
       hreflang="x-default"
@@ -34,7 +36,7 @@
     />
     {{- else -}}
       {{- range .Translations -}}
-        {{- if eq .Language.Lang $default_lang -}}
+        {{- if eq .Language.Name $default_lang -}}
     <xhtml:link
       rel="alternate"
       hreflang="x-default"

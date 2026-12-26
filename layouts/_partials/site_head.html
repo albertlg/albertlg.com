@@ -59,13 +59,16 @@
     <link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}" />
   {{ end }}
   <link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}" />
-  {{/* x-default points to the default language version */}}
-  {{ $default_lang := site.Language.Lang }}
-  {{ if eq .Lang $default_lang }}
+  {{/* x-default points to the default language version. hugo.Sites.Default is the site of
+       defaultContentLanguage; site.Language is the site being rendered, which made every page
+       its own x-default. Pages with no version in the default language get no x-default.
+       Keep in step with layouts/sitemap.xml. */}}
+  {{ $default_lang := hugo.Sites.Default.Language.Name }}
+  {{ if eq .Language.Name $default_lang }}
     <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}" />
   {{ else }}
     {{ range .Translations }}
-      {{ if eq .Lang $default_lang }}
+      {{ if eq .Language.Name $default_lang }}
     <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}" />
       {{ end }}
     {{ end }}
