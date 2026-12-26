@@ -1,0 +1,63 @@
+{{/* Peti qui peti: landing of the series (content/es/peti-qui-peti/index.md, layout: peti-qui-peti).
+     Editorial text from the page itself, then the latest strip as a card, the cast (front matter
+     `cast`) and the archive of every published strip, all listed automatically from the posts with
+     the same comic_series, by comic_number. Nothing here names an episode, so new strips need no
+     template changes. Styles: .peti-* in assets/css/custom.css. */}}
+{{ define "main" }}
+{{ $strips := sort (where (where site.RegularPages "Section" "post") "Params.comic_series" .Params.comic_series) "Params.comic_number" }}
+{{ $date_format := site.Params.hugoblox.locale.date_format | default ":date_long" }}
+<div class="mx-auto flex max-w-screen-xl">
+  <article class="w-full break-words flex min-h-[calc(100vh-var(--navbar-height))] min-w-0 justify-center pb-8 pr-[calc(env(safe-area-inset-right)-1.5rem)]">
+    <main class="peti-landing w-full min-w-0 max-w-6xl px-6 pt-4 md:px-12">
+
+      <header class="peti-landing-cabecera">
+        <h1 class="mt-2 text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-100" data-pagefind-meta="title" data-pagefind-body>{{ .Title }}</h1>
+        {{ with .Params.subtitle }}<p class="peti-landing-subtitulo">{{ . }}</p>{{ end }}
+      </header>
+
+      <div class="prose prose-slate lg:prose-xl dark:prose-invert" data-pagefind-body>
+        {{ .Content }}
+      </div>
+
+      {{ with last 1 $strips }}
+      {{ $latest := index . 0 }}
+      <section class="peti-seccion" aria-labelledby="peti-ultima">
+        <h2 id="peti-ultima">{{ i18n "peti_latest" }}</h2>
+        <div class="peti-ultima">
+          {{ partial "views/card.html" (dict "item" $latest "index" 0 "config" dict) }}
+        </div>
+      </section>
+      {{ end }}
+
+      {{ with .Params.cast }}
+      <section class="peti-seccion" aria-labelledby="peti-reparto">
+        <h2 id="peti-reparto">{{ i18n "peti_cast" }}</h2>
+        <dl class="peti-reparto">
+          {{ range . }}
+          <div>
+            <dt>{{ .name }}</dt>
+            <dd>{{ .description }}</dd>
+          </div>
+          {{ end }}
+        </dl>
+      </section>
+      {{ end }}
+
+      {{ with $strips }}
+      <section class="peti-seccion" aria-labelledby="peti-archivo">
+        <h2 id="peti-archivo">{{ i18n "peti_archive" }}</h2>
+        <ol class="peti-archivo">
+          {{ range . }}
+          <li>
+            <a href="{{ .RelPermalink }}"><span class="peti-archivo-numero">#{{ printf "%03d" (int .Params.comic_number) }}</span> {{ .LinkTitle }}</a>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format $date_format .Date }}</time>
+          </li>
+          {{ end }}
+        </ol>
+      </section>
+      {{ end }}
+
+    </main>
+  </article>
+</div>
+{{ end }}

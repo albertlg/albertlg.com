@@ -1,0 +1,10 @@
+{{/* Peti qui peti: strip number and author after the date in the meta line of an episode.
+     Called from layouts/single.html for posts with comic_series. Episodes set reading_time = false. */}}
+{{- with .Params.comic_number -}}
+<span class="mx-1">·</span>
+<span class="mx-1">#{{ printf "%03d" (int .) }}</span>
+{{- end -}}
+{{- with .Params.author -}}
+<span class="mx-1">·</span>
+<span class="mx-1">{{ . }}</span>
+{{- end -}}

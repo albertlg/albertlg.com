@@ -66,7 +66,7 @@
       </h1>
 
       {{ $display_date := .Params.event_start | default .Date }}
-      <div class="mt-4 mb-16">
+      <div class="mt-4 {{ if .Params.comic_series }}mb-8{{ else }}mb-16{{ end }}">
       <div class="text-gray-500 dark:text-gray-300 text-sm flex items-center flex-wrap gap-y-2">
         {{- if $display_date | and (.Params.show_date | default true) -}}
         <span class="mr-1">{{- (time $display_date) | time.Format (site.Params.hugoblox.locale.date_format | default ":date_long") -}}</span>
@@ -137,6 +137,7 @@
           {{ .ReadingTime }} {{ i18n "minute_read" }}
         </span>
         {{ end }}
+        {{ if .Params.comic_series }}{{ partial "peti/meta.html" . }}{{ end }}
         </div>
 
         <div class="mt-3">
@@ -144,7 +145,8 @@
         </div>
       </div>
 
-
+      {{/* Peti qui peti: the strip goes before the text (layouts/_partials/peti/). */}}
+      {{ if .Params.comic_series }}{{ partial "peti/tira.html" . }}{{ end }}
 
       {{ $featured := partial "functions/get_featured_image.html" . }}
       {{/* Safely extract image parameters - handle case where image is not a map */}}
@@ -299,6 +301,8 @@
         {{ partial "faqs.html" . }}
         {{ partial "faq-schema.html" . }}
       </div>
+
+      {{ if .Params.comic_series }}{{ partial "peti/navegacion.html" . }}{{ end }}
 
       {{ partial "components/last-edited.html" . }}
 

@@ -76,3 +76,22 @@ not_found_latest:
   other: "My latest writing"
 comments_failed:
   other: "The comments could not be loaded. If you use an ad or tracking blocker, try allowing Disqus on this site."
+# Peti qui peti (layouts/peti-qui-peti.html and layouts/_partials/peti/).
+peti_full_strip:
+  other: "See the whole strip"
+peti_all_strips:
+  other: "All strips"
+peti_nav:
+  other: "More strips in the series"
+peti_prev:
+  other: "Previous strip"
+peti_next:
+  other: "Next strip"
+peti_latest:
+  other: "Latest strip"
+peti_cast:
+  other: "The cast"
+peti_archive:
+  other: "All strips"
+peti_strip_language:
+  other: "The strip is in Spanish; the dialogue is translated in the description below."

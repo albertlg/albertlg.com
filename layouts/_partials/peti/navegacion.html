@@ -1,0 +1,29 @@
+{{/* Peti qui peti: previous and next strip of the same series (by comic_number), after the text
+     of an episode. Called from layouts/single.html for posts with comic_series. Nothing is shown
+     for a strip that does not exist or is not published yet. */}}
+{{ with .Params.comic_series }}
+{{ $n := int $.Params.comic_number }}
+{{ $prev := false }}
+{{ $next := false }}
+{{ range where (where site.RegularPages "Section" "post") "Params.comic_series" . }}
+  {{ $m := int .Params.comic_number }}
+  {{ if eq $m (sub $n 1) }}{{ $prev = . }}{{ end }}
+  {{ if eq $m (add $n 1) }}{{ $next = . }}{{ end }}
+{{ end }}
+{{ if or $prev $next }}
+<nav class="peti-nav not-prose" aria-label="{{ i18n "peti_nav" }}">
+  {{ with $prev }}
+  <a class="peti-nav-anterior" href="{{ .RelPermalink }}" rel="prev">
+    <span class="peti-nav-etiqueta"><span aria-hidden="true">←</span> {{ i18n "peti_prev" }}</span>
+    <span class="peti-nav-titulo">#{{ printf "%03d" (int .Params.comic_number) }} · {{ .LinkTitle }}</span>
+  </a>
+  {{ end }}
+  {{ with $next }}
+  <a class="peti-nav-siguiente" href="{{ .RelPermalink }}" rel="next">
+    <span class="peti-nav-etiqueta">{{ i18n "peti_next" }} <span aria-hidden="true">→</span></span>
+    <span class="peti-nav-titulo">#{{ printf "%03d" (int .Params.comic_number) }} · {{ .LinkTitle }}</span>
+  </a>
+  {{ end }}
+</nav>
+{{ end }}
+{{ end }}

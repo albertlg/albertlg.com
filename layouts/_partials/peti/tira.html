@@ -1,0 +1,48 @@
+{{/* Peti qui peti: the strip at the top of an episode, before the text.
+     Called from layouts/single.html for posts with comic_series; the images come from the
+     comic_strip table in the front matter (src and alt of the whole strip, and optional panels).
+     Width and height are read from the files in static/.
+
+     - Wider than 640px: the whole composition, linked to the file for the browser's own zoom.
+     - Up to 640px, if the strip has panels: the panels one below the other, plus a link to the
+       whole strip. The breakpoint is the same here and in assets/css/custom.css (.peti-*).
+
+     Only one version is downloaded: the panels are loading="lazy" inside a block that is
+     display:none on wide screens, so the browser skips them; on phones the whole composition is
+     swapped for panel 1 by <picture>, and panel 1 is needed there anyway (same file, one download).
+
+     comic_strip.lang is the language the strip is drawn in. When it is not the language of the page
+     (the Catalan and English versions of a strip drawn in Spanish), a line under the strip says so:
+     the translated dialogue is in the description further down. */}}
+{{ with .Params.comic_strip }}
+{{ $strip := . }}
+{{ $full := imageConfig (printf "static%s" .src) }}
+{{ $panels := .panels | default slice }}
+{{ $series := site.GetPage (printf "/%s" $.Params.comic_series) }}
+{{ $phone := "(max-width: 640px)" }}
+<div class="peti-tira not-prose{{ with $panels }} peti-tira-vinetas{{ end }}">
+  <figure class="peti-figura">
+    <a class="peti-completa" href="{{ .src | relURL }}">
+      <picture>
+        {{ with $panels }}<source media="{{ $phone }}" srcset="{{ (index . 0).src | relURL }}">{{ end }}
+        <img src="{{ .src | relURL }}" width="{{ $full.Width }}" height="{{ $full.Height }}" alt="{{ .alt }}" decoding="async" fetchpriority="high">
+      </picture>
+    </a>
+    {{ with $panels }}
+    <ol class="peti-vinetas">
+      {{ range . }}
+      {{ $panel := imageConfig (printf "static%s" .src) }}
+      <li><img src="{{ .src | relURL }}" width="{{ $panel.Width }}" height="{{ $panel.Height }}" alt="{{ .alt }}" loading="lazy" decoding="async"></li>
+      {{ end }}
+    </ol>
+    {{ end }}
+  </figure>
+  {{ if or $panels $series }}
+  <p class="peti-acciones">
+    {{ with $panels }}<a class="peti-ver-completa" href="{{ $strip.src | relURL }}">{{ i18n "peti_full_strip" }}</a>{{ end }}
+    {{ with $series }}<a class="peti-todas" href="{{ .RelPermalink }}">{{ i18n "peti_all_strips" }} <span aria-hidden="true">→</span></a>{{ end }}
+  </p>
+  {{ end }}
+  {{ if and .lang (ne .lang $.Language.Lang) }}<p class="peti-idioma">{{ i18n "peti_strip_language" }}</p>{{ end }}
+</div>
+{{ end }}

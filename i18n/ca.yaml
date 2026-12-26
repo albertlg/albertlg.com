@@ -112,3 +112,22 @@ not_found_latest:
   other: "El més recent que he escrit"
 comments_failed:
   other: "No s'han pogut carregar els comentaris. Si fas servir un bloquejador d'anuncis o de rastreig, prova de permetre Disqus en aquest lloc."
+# Peti qui peti (layouts/peti-qui-peti.html and layouts/_partials/peti/).
+peti_full_strip:
+  other: "Veure la tira sencera"
+peti_all_strips:
+  other: "Totes les tires"
+peti_nav:
+  other: "Altres tires de la sèrie"
+peti_prev:
+  other: "Tira anterior"
+peti_next:
+  other: "Tira següent"
+peti_latest:
+  other: "Última tira"
+peti_cast:
+  other: "El repartiment"
+peti_archive:
+  other: "Totes les tires"
+peti_strip_language:
+  other: "La tira és en castellà; els diàlegs traduïts són a la descripció de sota."

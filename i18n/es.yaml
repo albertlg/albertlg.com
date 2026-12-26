@@ -108,3 +108,21 @@ not_found_latest:
   other: "Lo último que he escrito"
 comments_failed:
   other: "No se han podido cargar los comentarios. Si usas un bloqueador de anuncios o de rastreo, prueba a permitir Disqus en este sitio."
+# Peti qui peti (layouts/peti-qui-peti.html and layouts/_partials/peti/). The same keys are in
+# ca.yaml and en.yaml, which also have peti_strip_language (only shown on strips drawn in another language).
+peti_full_strip:
+  other: "Ver tira completa"
+peti_all_strips:
+  other: "Todas las tiras"
+peti_nav:
+  other: "Otras tiras de la serie"
+peti_prev:
+  other: "Tira anterior"
+peti_next:
+  other: "Tira siguiente"
+peti_latest:
+  other: "Última tira"
+peti_cast:
+  other: "El reparto"
+peti_archive:
+  other: "Todas las tiras"
