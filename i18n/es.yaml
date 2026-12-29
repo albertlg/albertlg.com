@@ -109,7 +109,8 @@ not_found_latest:
 comments_failed:
   other: "No se han podido cargar los comentarios. Si usas un bloqueador de anuncios o de rastreo, prueba a permitir Disqus en este sitio."
 # Peti qui peti (layouts/peti-qui-peti.html and layouts/_partials/peti/). The same keys are in
-# ca.yaml and en.yaml, which also have peti_strip_language (only shown on strips drawn in another language).
+# ca.yaml and en.yaml, which also have peti_strip_language and peti_strip_silent (only shown on strips
+# drawn in another language).
 peti_full_strip:
   other: "Ver tira completa"
 peti_all_strips:

@@ -95,3 +95,5 @@ peti_archive:
   other: "All strips"
 peti_strip_language:
   other: "The strip is in Spanish; the dialogue is translated in the description below."
+peti_strip_silent:
+  other: "This is a wordless strip; only the title in the drawing is in Spanish."

@@ -131,3 +131,5 @@ peti_archive:
   other: "Totes les tires"
 peti_strip_language:
   other: "La tira és en castellà; els diàlegs traduïts són a la descripció de sota."
+peti_strip_silent:
+  other: "És una tira muda; només el títol del dibuix és en castellà."

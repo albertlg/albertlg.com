@@ -13,7 +13,8 @@
 
      comic_strip.lang is the language the strip is drawn in. When it is not the language of the page
      (the Catalan and English versions of a strip drawn in Spanish), a line under the strip says so:
-     the translated dialogue is in the description further down. */}}
+     the translated dialogue is in the description further down. With comic_strip.silent = true (a strip
+     with no dialogue) the line says that only the title in the drawing is in Spanish. */}}
 {{ with .Params.comic_strip }}
 {{ $strip := . }}
 {{ $full := imageConfig (printf "static%s" .src) }}
@@ -43,6 +44,6 @@
     {{ with $series }}<a class="peti-todas" href="{{ .RelPermalink }}">{{ i18n "peti_all_strips" }} <span aria-hidden="true">→</span></a>{{ end }}
   </p>
   {{ end }}
-  {{ if and .lang (ne .lang $.Language.Lang) }}<p class="peti-idioma">{{ i18n "peti_strip_language" }}</p>{{ end }}
+  {{ if and .lang (ne .lang $.Language.Lang) }}<p class="peti-idioma">{{ if .silent }}{{ i18n "peti_strip_silent" }}{{ else }}{{ i18n "peti_strip_language" }}{{ end }}</p>{{ end }}
 </div>
 {{ end }}
