@@ -1,7 +1,11 @@
 {{/* Peti qui peti: landing of the series (content/<lang>/peti-qui-peti/_index.md, layout: peti-qui-peti).
-     Editorial text from the page itself, then the latest strip as a card, the cast (front matter
-     `cast`) and the archive of every published strip, all listed automatically from the pages of
-     this section (content/<lang>/peti-qui-peti/YYYY/MM/), by comic_number. Nothing here names an episode, so new strips need no
+     Editorial text from the page itself, with the latest strip as a card (beside the text from
+     1024px), the cast and the archive of every published strip, all listed automatically from the pages of
+     this section (content/<lang>/peti-qui-peti/YYYY/MM/), by comic_number. The cast comes from the front matter: `cast_group` (the four together, in ink and in colour)
+     and `cast` (name, species, description, portrait and small poses). A portrait has a motion:
+     "turn", a strip of six views side by side (front, 3/4 left, left, back, right, 3/4 right), or
+     "swing", a drawing hanging from its thread. They play once when they scroll into view and again
+     on hover or tap, never with prefers-reduced-motion. Nothing here names an episode, so new strips need no
      template changes. Styles: .peti-* in assets/css/custom.css. */}}
 {{ define "main" }}
 {{ $strips := sort (where .RegularPages "Params.comic_series" .Params.comic_series) "Params.comic_number" }}
@@ -10,6 +14,8 @@
   <article class="w-full break-words flex min-h-[calc(100vh-var(--navbar-height))] min-w-0 justify-center pb-8 pr-[calc(env(safe-area-inset-right)-1.5rem)]">
     <main class="peti-landing w-full min-w-0 max-w-6xl px-6 pt-4 md:px-12">
 
+      <div class="peti-portada">
+      <div class="peti-portada-texto">
       <header class="peti-landing-cabecera">
         <h1 class="mt-2 text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-100" data-pagefind-meta="title" data-pagefind-body>{{ .Title }}</h1>
         {{ with .Params.subtitle }}<p class="peti-landing-subtitulo">{{ . }}</p>{{ end }}
@@ -18,28 +24,54 @@
       <div class="prose prose-slate lg:prose-xl dark:prose-invert" data-pagefind-body>
         {{ .Content }}
       </div>
+      </div>
 
       {{ with last 1 $strips }}
       {{ $latest := index . 0 }}
-      <section class="peti-seccion" aria-labelledby="peti-ultima">
+      <section class="peti-portada-tira" aria-labelledby="peti-ultima">
         <h2 id="peti-ultima">{{ i18n "peti_latest" }}</h2>
         <div class="peti-ultima">
-          {{ partial "views/card.html" (dict "item" $latest "index" 0 "config" dict) }}
+          {{ partial "views/card.html" (dict "item" $latest "index" 0 "config" (dict "show_read_time" false)) }}
         </div>
       </section>
       {{ end }}
+      </div>
 
       {{ with .Params.cast }}
       <section class="peti-seccion" aria-labelledby="peti-reparto">
         <h2 id="peti-reparto">{{ i18n "peti_cast" }}</h2>
-        <dl class="peti-reparto">
+        {{ with $.Params.cast_group }}
+        {{ $size := imageConfig (printf "static%s" .color) }}
+        <div class="peti-grupo peti-anima">
+          <img src="{{ .color | relURL }}" width="{{ $size.Width }}" height="{{ $size.Height }}" alt="{{ .alt }}" loading="lazy" decoding="async">
+          <img class="peti-grupo-tinta" src="{{ .ink | relURL }}" width="{{ $size.Width }}" height="{{ $size.Height }}" alt="" loading="lazy" decoding="async">
+        </div>
+        {{ end }}
+        <ul class="peti-reparto">
           {{ range . }}
-          <div>
-            <dt>{{ .name }}</dt>
-            <dd>{{ .description }}</dd>
-          </div>
+          <li class="peti-personaje">
+            {{ with .portrait }}
+            {{ $size := imageConfig (printf "static%s" .src) }}
+            <div class="peti-retrato peti-anima peti-{{ .motion }}">
+              <img src="{{ .src | relURL }}" width="{{ $size.Width }}" height="{{ $size.Height }}" alt="{{ .alt }}" loading="lazy" decoding="async">
+            </div>
+            {{ end }}
+            <div class="peti-personaje-texto">
+              <h3>{{ .name }}</h3>
+              {{ with .species }}<p class="peti-especie">{{ . }}</p>{{ end }}
+              <p>{{ .description }}</p>
+              {{ with .poses }}
+              <div class="peti-poses">
+                {{ range . }}
+                {{ $size := imageConfig (printf "static%s" .src) }}
+                <img src="{{ .src | relURL }}" width="{{ $size.Width }}" height="{{ $size.Height }}" alt="{{ .alt }}" loading="lazy" decoding="async">
+                {{ end }}
+              </div>
+              {{ end }}
+            </div>
+          </li>
           {{ end }}
-        </dl>
+        </ul>
       </section>
       {{ end }}
 
@@ -49,8 +81,15 @@
         <ol class="peti-archivo">
           {{ range . }}
           <li>
-            <a href="{{ .RelPermalink }}"><span class="peti-archivo-numero">#{{ printf "%03d" (int .Params.comic_number) }}</span> {{ .LinkTitle }}</a>
-            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format $date_format .Date }}</time>
+            {{ with partial "functions/get_featured_image.html" . }}
+            {{ $thumb := .Fill "320x180 Center webp" }}
+            <img src="{{ $thumb.RelPermalink }}" width="320" height="180" alt="" loading="lazy" decoding="async">
+            {{ end }}
+            <div>
+              <a href="{{ .RelPermalink }}"><span class="peti-archivo-numero">#{{ printf "%03d" (int .Params.comic_number) }}</span> {{ .LinkTitle }}</a>
+              {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+              <time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format $date_format .Date }}</time>
+            </div>
           </li>
           {{ end }}
         </ol>
@@ -60,4 +99,26 @@
     </main>
   </article>
 </div>
+<script>
+  /* Peti qui peti: play each drawing once when it scrolls into view, and again on hover or tap. */
+  (() => {
+    const items = document.querySelectorAll('.peti-anima');
+    if (!items.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const play = (item) => {
+      if (item.classList.contains('is-playing')) return;
+      item.classList.remove('is-waiting');
+      item.classList.add('is-playing');
+    };
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) { observer.unobserve(entry.target); setTimeout(() => play(entry.target), 300); }
+    }), { threshold: 0.6 });
+    items.forEach((item) => {
+      if (item.classList.contains('peti-grupo')) item.classList.add('is-waiting');
+      item.addEventListener('animationend', () => item.classList.remove('is-playing'));
+      item.addEventListener('mouseenter', () => play(item));
+      item.addEventListener('click', () => play(item));
+      observer.observe(item);
+    });
+  })();
+</script>
 {{ end }}
