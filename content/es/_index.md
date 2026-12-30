@@ -128,7 +128,25 @@ sections:
           name: Fotografía
           description: "42,8%"
 
-  # 7 — Contact
+  # 7 — Peti qui peti (latest comic strips)
+  - block: collection
+    id: peti-qui-peti
+    content:
+      title: Peti qui peti
+      subtitle: Bert, Blus, Blac & Bit
+      page_type: peti-qui-peti
+      count: 3
+      order: desc
+      archive:
+        enable: true
+        text: Todas las tiras
+    design:
+      view: article-grid
+      columns: 3
+      fill_image: true
+      show_read_time: false
+
+  # 8 — Contact
   - block: contact-cta
     id: contact
     content:
