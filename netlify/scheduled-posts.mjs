@@ -24,9 +24,11 @@ function check(path) {
 }
 
 for (const lang of readdirSync("content")) {
-  const posts = join("content", lang, "post");
-  try { statSync(posts); } catch { continue; }
-  walk(posts);
+  for (const section of ["post", "peti-qui-peti"]) {
+    const pages = join("content", lang, section);
+    try { statSync(pages); } catch { continue; }
+    walk(pages);
+  }
 }
 
 const list = [...dates].sort();

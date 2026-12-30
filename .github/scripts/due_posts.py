@@ -3,7 +3,8 @@
 
 Usage: due_posts.py [--days N] [--site URL] [--now ISO_DATE]
 
-Reads the front matter of every post in content/<lang>/post/, keeps the ones dated
+Reads the front matter of every post in content/<lang>/post/ and every comic strip in
+content/<lang>/peti-qui-peti/, keeps the ones dated
 in the last N days (default 7) up to now, and requests their URL on the live site.
 Prints "missing=true" for $GITHUB_OUTPUT if any of them does not answer yet, and
 "missing=false" otherwise. Details go to stderr. --site and --now are for testing.
@@ -19,6 +20,7 @@ import urllib.request
 from urllib.parse import quote
 
 PREFIX = {"es": "/", "ca": "/ca/", "en": "/en/"}
+SECTIONS = ("post", "peti-qui-peti")
 
 
 def front_matter(path):
@@ -64,7 +66,8 @@ def main():
 
     missing = False
     for lang, prefix in PREFIX.items():
-        for path in sorted(glob.glob(f"content/{lang}/post/**/*.html", recursive=True)):
+        paths = [p for s in SECTIONS for p in glob.glob(f"content/{lang}/{s}/**/*.html", recursive=True)]
+        for path in sorted(paths):
             meta = front_matter(path)
             if not meta or meta.get("draft") or not meta.get("slug") or not meta.get("date"):
                 continue

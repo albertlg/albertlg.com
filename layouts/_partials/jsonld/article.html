@@ -5,7 +5,7 @@
 
 {{/* Get schema type. */}}
 {{ $schema := "Article" }}
-{{ if (eq $page.Type "blog") | or (eq $page.Type "post") }}
+{{ if (eq $page.Type "blog") | or (eq $page.Type "post") | or (eq $page.Type "peti-qui-peti") }}
   {{ $schema = "BlogPosting" }}
 {{ end }}
 

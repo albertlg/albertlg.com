@@ -5,7 +5,7 @@
 {{ $n := int $.Params.comic_number }}
 {{ $prev := false }}
 {{ $next := false }}
-{{ range where (where site.RegularPages "Section" "post") "Params.comic_series" . }}
+{{ range where (where site.RegularPages "Section" $.Section) "Params.comic_series" . }}
   {{ $m := int .Params.comic_number }}
   {{ if eq $m (sub $n 1) }}{{ $prev = . }}{{ end }}
   {{ if eq $m (add $n 1) }}{{ $next = . }}{{ end }}

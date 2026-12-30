@@ -47,6 +47,7 @@ disableAliases: true
 
 permalinks:
   post: "/:slug/"
+  peti-qui-peti: "/:slug/"
   authors: "/author/:slug/"
   tags: "/tag/:slug/"
   categories: "/category/:slug/"
@@ -117,6 +118,14 @@ cascade:
       path: /post/**
     commentable: true
     show_related: true
+  # Comic strips are their own section, apart from the blog. No generic previous/next links:
+  # the strips have theirs, by number (layouts/_partials/peti/navegacion.html).
+  - target:
+      path: /peti-qui-peti/**
+      kind: page
+    commentable: true
+    show_related: true
+    pager: false
 
 frontmatter:
   lastmod: ["lastmod", ":git", "date"]

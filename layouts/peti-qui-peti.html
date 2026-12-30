@@ -1,10 +1,10 @@
-{{/* Peti qui peti: landing of the series (content/es/peti-qui-peti/index.md, layout: peti-qui-peti).
+{{/* Peti qui peti: landing of the series (content/<lang>/peti-qui-peti/_index.md, layout: peti-qui-peti).
      Editorial text from the page itself, then the latest strip as a card, the cast (front matter
-     `cast`) and the archive of every published strip, all listed automatically from the posts with
-     the same comic_series, by comic_number. Nothing here names an episode, so new strips need no
+     `cast`) and the archive of every published strip, all listed automatically from the pages of
+     this section (content/<lang>/peti-qui-peti/YYYY/MM/), by comic_number. Nothing here names an episode, so new strips need no
      template changes. Styles: .peti-* in assets/css/custom.css. */}}
 {{ define "main" }}
-{{ $strips := sort (where (where site.RegularPages "Section" "post") "Params.comic_series" .Params.comic_series) "Params.comic_number" }}
+{{ $strips := sort (where .RegularPages "Params.comic_series" .Params.comic_series) "Params.comic_number" }}
 {{ $date_format := site.Params.hugoblox.locale.date_format | default ":date_long" }}
 <div class="mx-auto flex max-w-screen-xl">
   <article class="w-full break-words flex min-h-[calc(100vh-var(--navbar-height))] min-w-0 justify-center pb-8 pr-[calc(env(safe-area-inset-right)-1.5rem)]">

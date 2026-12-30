@@ -1,6 +1,7 @@
 {{- /* llms.txt generated on every build (https://llmstxt.org). Editorial text lives in data/llms/<lang>.yaml. */ -}}
 {{- $d := index hugo.Data.llms site.Language.Lang -}}
 {{- $posts := where site.RegularPages "Section" "post" -}}
+{{- $strips := where site.RegularPages "Section" "peti-qui-peti" -}}
 {{- $since := time.AsTime "2024-01-01T00:00:00+01:00" -}}
 {{- $aiTags := slice "seo" "ia" "ai" "llms" -}}
 {{- $careerKeys := slice -}}
@@ -16,7 +17,7 @@
     {{- if $isAI -}}{{- $ai = $ai | append . -}}{{- else -}}{{- $personal = $personal | append . -}}{{- end -}}
   {{- end -}}
 {{- end -}}
-{{- $updated := (index $posts.ByLastmod.Reverse 0).Lastmod -}}
+{{- $updated := (index (union $posts $strips).ByLastmod.Reverse 0).Lastmod -}}
 # {{ $d.title }}
 
 > {{ $d.summary }}
@@ -43,6 +44,15 @@
 {{ range $personal -}}
 - [{{ .Title }}]({{ .Permalink }}): {{ .Params.summary | default .Description | plainify | replaceRE `\s+` " " | strings.TrimSpace }}
 {{ end }}
+{{ with site.GetPage "/peti-qui-peti" -}}
+## {{ .Title }}
+
+[{{ .Title }}]({{ .Permalink }}): {{ .Params.summary }}
+
+{{ range $strips.ByDate.Reverse -}}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Params.summary | default .Description | plainify | replaceRE `\s+` " " | strings.TrimSpace }}
+{{ end }}
+{{ end -}}
 ## {{ $d.labels.career }}
 
 {{ range $d.career -}}

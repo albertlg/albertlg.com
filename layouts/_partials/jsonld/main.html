@@ -12,7 +12,7 @@
 
 {{- else if $page.IsPage -}}
 
-  {{ if (eq $page.Type "blog") | or (eq $page.Type "post") | or (eq $page.Type "publications") | or (eq $page.Type "projects") }}
+  {{ if (eq $page.Type "blog") | or (eq $page.Type "post") | or (eq $page.Type "peti-qui-peti") | or (eq $page.Type "publications") | or (eq $page.Type "projects") }}
     {{ partial "jsonld/article.html" (dict "page" $page "summary" $summary) }}
   {{ end }}
 

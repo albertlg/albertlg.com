@@ -1,7 +1,8 @@
 {{/* Related posts ("Leer también" / "Llegeix també" / "Read next").
      Override of the Hugo Blox partial: three cards with image, title and date, chosen with
      the `related` settings in config/_default/hugo.yaml (mostly shared tags).
-     Shown on pages with show_related, which the cascade in hugo.yaml sets for every post.
+     Shown on pages with show_related, which the cascade in hugo.yaml sets for every post and
+     comic strip. Only pages of the same section: posts with posts, strips with strips.
      Posts already linked by the previous/next navigation just above are left out.
      The image sizes match the post list cards, so Hugo reuses the images it already makes. */}}
 {{ if .Params.show_related }}
@@ -10,7 +11,7 @@
     {{ with .PrevInSection }}{{ $pager = $pager | append . }}{{ end }}
     {{ with .NextInSection }}{{ $pager = $pager | append . }}{{ end }}
   {{ end }}
-  {{ $related := where (site.RegularPages.Related .) "Section" "post" }}
+  {{ $related := where (site.RegularPages.Related .) "Section" .Section }}
   {{ with $pager }}{{ $related = complement . $related }}{{ end }}
   {{ $related = first 3 $related }}
   {{ with $related }}

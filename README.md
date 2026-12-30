@@ -17,6 +17,7 @@ Writing in Spanish, Catalan and English about SEO, AI and LLMs, professional jud
 ## Content
 
 - Posts: `content/<lang>/post/YYYY/MM/<slug>.html`, HTML with TOML front matter. Translations share the same `translationKey` across `es`, `ca` and `en`.
+- Comic strips (Peti qui peti): `content/<lang>/peti-qui-peti/YYYY/MM/<slug>.html`, a section of its own, apart from the blog lists. Same front matter plus `comic_series`, `comic_number` and `comic_strip`; same root URLs as posts (`/<slug>/`). `_index.md` is the landing page.
 - URLs: Spanish at the root (`/<slug>/`), Catalan under `/ca/`, English under `/en/`.
 - Images: `static/img/post/` (post body and social cards) and `assets/media/post-images/` (list thumbnails). Use JPG, around 1672×941 px and under 250 KB.
 - Interface strings: `i18n/es.yaml`, `i18n/ca.yaml` and `i18n/en.yaml`.
